@@ -1,0 +1,6 @@
+.venv/
+*.o
+hellomake
+makefile
+.pytest_cache/
+__pycache__/

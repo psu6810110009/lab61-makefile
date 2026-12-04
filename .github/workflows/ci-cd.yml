@@ -1,0 +1,36 @@
+name: lab61-ci-cd
+on: [push]
+
+jobs:
+  build-c:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build C program with Makefile
+        working-directory: Lab6Files
+        run: |
+          cp makefile4 makefile
+          make hellomake
+          ./hellomake
+          make cleanall
+
+  test-python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        working-directory: py
+        run: make install
+      - name: Check format with black
+        working-directory: py
+        run: black --check testpytest.py
+
+  deploy:
+    needs: [build-c, test-python]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy
+        run: echo "Deploying application..."
